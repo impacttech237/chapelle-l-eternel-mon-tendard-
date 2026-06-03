@@ -123,7 +123,7 @@ app.get('/api/youtube/live', async (req, res) => {
     const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${channelId}&type=video&eventType=live&key=${YOUTUBE_API_KEY}`;
     const data = await fetchJson(url);
 
-    let liveData = { isLive: false, videoId: null, title: '', description: '', publishedAt: '' };
+    let liveData = { isLive: false, videoId: null, title: '', description: '', publishedAt: '', channelId };
 
     if (data.items && data.items.length > 0) {
       const item = data.items[0];
@@ -132,7 +132,8 @@ app.get('/api/youtube/live', async (req, res) => {
         videoId: item.id.videoId,
         title: item.snippet.title,
         description: item.snippet.description,
-        publishedAt: item.snippet.publishedAt
+        publishedAt: item.snippet.publishedAt,
+        channelId
       };
     } else {
       // Look up previous live broadcast or default latest upload as static embed fallback
@@ -145,7 +146,8 @@ app.get('/api/youtube/live', async (req, res) => {
           videoId: item.id.videoId,
           title: item.snippet.title,
           description: item.snippet.description,
-          publishedAt: item.snippet.publishedAt
+          publishedAt: item.snippet.publishedAt,
+          channelId
         };
       }
     }
